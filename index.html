@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encuesta: Percepción de la IA en la Academia</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <button id="openAdminBtn" class="admin-float-btn">Admin</button>
+
+<div id="adminAuth" class="admin-modal hidden">
+    <div class="modal-content">
+        <h3>Acceso Restringido</h3>
+        <p>Ingresa la contraseña de administrador:</p>
+        <input type="password" id="adminPass" placeholder="Contraseña">
+        <div class="modal-actions">
+            <button id="closeAuthBtn" class="btn btn-secondary">Cancelar</button>
+            <button id="loginBtn" class="btn btn-primary">Entrar</button>
+        </div>
+    </div>
+</div>
+
+<div id="adminDashboard" class="dashboard-overlay hidden">
+    <div class="dashboard-header">
+        <h2>Resultados en Tiempo Real</h2>
+        <button id="closeDashboardBtn" class="btn-close">&times;</button>
+    </div>
+    <div class="stats-summary">
+        <div class="stat-card">
+            <span class="stat-num" id="totalResponses">0</span>
+            <span class="stat-label">Encuestas</span>
+        </div>
+    </div>
+    <div id="chartsContainer" class="charts-grid">
+        </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <div class="survey-container">
+        <header class="survey-header">
+            <h1>Percepción Estudiantil sobre el Uso de IA</h1>
+            <p>Investigación Académica - PIA</p>
+            
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <span class="progress-text" id="progressText">Pregunta 1 de 12</span>
+        </header>
+
+        <form id="surveyForm">
+            <div class="questions-wrapper">
+                </div>
+
+            <div class="survey-navigation">
+                <button type="button" id="btnPrev" class="btn btn-secondary" disabled>Anterior</button>
+                <button type="button" id="btnNext" class="btn btn-primary">Siguiente</button>
+                <button type="submit" id="btnSubmit" class="btn btn-success hidden">Enviar Encuesta</button>
+            </div>
+        </form>
+
+        <div id="successMessage" class="success-card hidden">
+            <div class="success-icon">✓</div>
+            <h2>¡Muchas gracias por tu tiempo!</h2>
+            <p>Tus respuestas han sido registradas con éxito para nuestra investigación de PIA.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
